@@ -14,6 +14,8 @@ void genAccNum();
 void checkbalance();
 void withdraw();
 void deposit();
+
+
 void mainmenu(){
     string AN;
     int num;
