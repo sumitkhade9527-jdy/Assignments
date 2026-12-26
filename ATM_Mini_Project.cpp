@@ -2,24 +2,72 @@
 #include<cmath>
 #include<cstdlib>
 #include<ctime> 
-using namespace std;
 
+using namespace std;
+string name;
+string email;
+long long phone;
+long long AN;
+int balance;
+int pin;
+void genAccNum();
+void checkbalance();
+void withdraw();
+void deposit();
+void mainmenu(){
+    string AN;
+    int num;
+    cout << "1. Create New Account : \n";
+    cout << "2. Check Balance : \n";
+    cout << "3. Withdraw : \n";
+    cout << "4. Deposit : \n";
+    cout << "5. Exit : \n";
+  
+    
+    do{
+        cin >> num ;
+        switch(num){
+            case 1:
+                genAccNum();
+                break;
+            case 2:
+                checkbalance();
+                break;
+            case 3:
+                withdraw();
+                break;
+            case 4:
+                deposit();
+                break;
+            case 5:
+                cout << "Auto Exit Initiating";
+                exit(0);
+                
+            
+        }
+    }
+    while(num <= 5 && num > 0);
+    
+    cout << "Thank you for using our services !";
+    
+    exit(0);
+}
 void genAccNum() {
+    
     srand(time(0));
-    string name;
-    string email;
-    long long phone;
-    long long AN;
+    
     
     cout<<"********FOR CREATING ACCOUNT********\n";
     
     cout<<"Enter your Name : ";
-    
-    getline(cin,name);
     cin >> name;
+    getline(cin,name);
+
+    
     cout<<"Enter your Email : ";
+    cin >> email;
     getline(cin,email);
-    cin >> email ;\
+    
     do{
         cout<<"Enter your Phone Number : ";
         cin >> phone;
@@ -36,7 +84,7 @@ void genAccNum() {
         cout << AN;
     }*/
     
-    int pin,cpin;
+    int cpin;
     do{
     cout<<"\nSet your PIN (4 digits) : ";
     cin >> pin;
@@ -51,30 +99,155 @@ void genAccNum() {
     cout << "\nYour phone number : "<< phone;
     cout << "\nYour account number : "<< AN;
     
-    exit(0);
+     
+    cout << "\n1. Go back to Main Menu";
+    cout << "\n2. Exit\n";
+    int over;
+    cin >> over;
+    switch(over){
+        case 1:
+            mainmenu();
+            break;
+        case 2:
+            cout << "****THANKS FOR USING OUR SERVICES!!****";
+            exit (0);
+
+    }
 }
 
 
 void checkbalance(){
     srand(time(NULL));
-    long long AN;
+    
     int num;
-    int blnc;
+    long long ACC;
     cout << "Enter  your Account number : ";
-    cin >> AN;
+    cin >> ACC;
+    if(ACC!=AN){
+        cout << "Enter valid acc number!";
+    }
+    else{
     cout << "Enter you PIN (4-digit) : ";
     cin >> num;
-    blnc= (rand() % 12000);
-    cout << "\nYour Account number : " << AN;
-    cout << "\nYou balance is : "<< blnc;
-    cout << "\n \nThanks for using our services!!";
+    if(num!= pin){
 
-    exit(0);
+        cout << "Incorrect PIN !!";
+    }
+    else{
+    balance= (rand() % 12000);
+
+    cout << "\nYour Account number : " << AN;
+    cout << "\nYour name : " << name;
+    cout << "\nYour phone number" << phone;
+    cout << "\nYou balance is : "<< balance;
+    
+    }
+    
+    cout << "\n1. Go back to Main Menu";
+    cout << "\n2. Exit\n";
+    int over;
+    cin >> over;
+    switch(over){
+        case 1:
+            mainmenu();
+            break;
+        case 2:
+            cout << "****THANKS FOR USING OUR SERVICES!!****\n";
+            exit (0);
+    }
+
+    }
     
 }
 
+void withdraw(){
+    
+   
+    int amount;
+    
+   
+
+    long long ACC;
+    cout << "Enter  your Account number : ";
+    cin >> ACC;
+    if(ACC!=AN){
+        cout << "Enter valid acc number!";
+    }
+    else{
+    cout << "Enter amount to withdraw : ";
+    cin >> amount;
+    
+        
+    
+    if(balance < amount){
+        cout << "Insufficient balance!!";
+    }
+    else{
+        cout << "amount to be withdrawn : "<< amount;
+        int num;
+        cout << "\nEnter you PIN (4-digit) : ";
+        cin >> num;
+        if(num!= pin){
+
+            cout << "Incorrect PIN !!";
+         }
+
+         else{
+            balance= balance - amount;
+            cout << "\n********WITHDRAWAL SUCCESSFULL*******";
+            cout << "\nYour name : " << name;
+            cout << "\nYour email : "<< email;
+            cout << "\nYour phone number : "<< phone;
+            cout << "\nYour account number : "<< AN;
+            cout <<"\n\nYour balance now is: " << balance;
+         }
+    }
+
+}
+
+    exit(0);
+    
+}  
+
+void deposit(){
+    
+    
+    int amount;
+    
+    
+
+    long long ACC;
+    cout << "Enter  your Account number : ";
+    cin >> ACC;
+    if(ACC!=AN){
+        cout << "Enter valid acc number!";
+    }
+    else{
+    cout <<"Enter amount to deposit : ";
+    cin >> amount;
+
+    int num;
+        cout << "\nEnter you PIN (4-digit) : ";
+        cin >> num;
+    if(num!= pin){
+
+            cout << "Incorrect PIN !!";
+         }
+    else{
+    balance = balance + amount;
+    cout << "******DEPOSIT SUCCESSFULL*******";
+    cout << "\nYour name : " << name;
+    cout << "\nYour email : "<< email;
+    cout << "\nYour phone number : "<< phone;
+    cout << "\nYour account number : "<< AN;
+    cout <<"\n\nYour balance now is: " << balance;
+    }
+    exit(0);
+}
+}
 int main(){
-    // FOR CREATING ACCOUNT
+  
+    
     string AN;
     int num;
     cout << "1. Create New Account : \n";
@@ -82,9 +255,10 @@ int main(){
     cout << "3. Withdraw : \n";
     cout << "4. Deposit : \n";
     cout << "5. Exit : \n";
-    cin >> num ;
+  
     
     do{
+        cin >> num ;
         switch(num){
             case 1:
                 genAccNum();
@@ -92,9 +266,17 @@ int main(){
             case 2:
                 checkbalance();
                 break;
-            default:
-                cout << "SORRY ! In progress";
+            case 3:
+                withdraw();
                 break;
+            case 4:
+                deposit();
+                break;
+            case 5:
+                cout << "Auto Exit Initiating";
+                return 0;
+                
+            
         }
     }
     while(num <= 5 && num > 0);
