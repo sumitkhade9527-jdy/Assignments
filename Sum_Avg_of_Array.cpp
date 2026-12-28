@@ -3,7 +3,7 @@
 double getTotal(double numbers[], double size);
 
 int main(){
-    double numbers[]={1,2,3,4,5,6,7,8,9,};
+    double numbers[]={1,2,3,4,5,6,7,8,9};
     int size = sizeof(numbers)/sizeof(numbers[0]);
     double total= getTotal(numbers, size);
     double avg= total/size ;
